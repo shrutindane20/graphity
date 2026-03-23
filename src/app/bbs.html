@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blue Book Landing Page</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            color: #333;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                        url('https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=1600') center/cover;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 80px;
+            gap: 40px;
+        }
+        
+        .hero-content {
+            flex: 1;
+            max-width: 500px;
+        }
+        
+        .hero-content h1 {
+            color: white;
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+        
+        .hero-content p {
+            color: white;
+            font-size: 1.1rem;
+        }
+        
+        /* Demo Form */
+        .demo-form {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            max-width: 400px;
+            width: 100%;
+        }
+        
+        .demo-form h3 {
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            color: #333;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .form-group {
+            flex: 1;
+            margin-bottom: 15px;
+        }
+        
+        .form-row .form-group {
+            margin-bottom: 0;
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #0066cc;
+        }
+        
+        .btn-primary {
+            background: #0066cc;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background: #0052a3;
+        }
+        
+        /* Main Content Section */
+        .main-content {
+            text-align: center;
+            padding: 80px 40px;
+            background: #f8f9fa;
+        }
+        
+        .main-content h2 {
+            font-size: 1.3rem;
+            color: #666;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        
+        .main-content h3 {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+        
+        .main-content p {
+            max-width: 800px;
+            margin: 0 auto 40px;
+            line-height: 1.7;
+            color: #555;
+            font-size: 1rem;
+        }
+        
+        /* Stats and Profile Section */
+        .stats-profile-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 60px;
+            padding: 80px 40px;
+            background: white;
+            flex-wrap: wrap;
+        }
+        
+        /* Stats Circles */
+        .stats-column {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+        
+        .stat-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: #0066cc;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 102, 204, 0.3);
+        }
+        
+        .stat-circle.large {
+            width: 250px;
+            height: 250px;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            text-align: center;
+            padding: 0 20px;
+            line-height: 1.3;
+        }
+        
+        /* Profile Card */
+        .profile-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            width: 350px;
+        }
+        
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .profile-image {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #ddd;
+        }
+        
+        .profile-info h4 {
+            font-size: 1.3rem;
+            color: #333;
+            margin-bottom: 3px;
+        }
+        
+        .profile-info p {
+            color: #777;
+            font-size: 0.95rem;
+        }
+        
+        .profile-details {
+            margin-bottom: 25px;
+        }
+        
+        .detail-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            color: #555;
+            font-size: 0.9rem;
+        }
+        
+        .detail-icon {
+            font-size: 16px;
+        }
+        
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #e5e5e5;
+            margin-bottom: 20px;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+            font-weight: 500;
+        }
+        
+        .tab.active {
+            color: #0066cc;
+            border-bottom-color: #0066cc;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .info-label {
+            color: #888;
+            font-size: 0.9rem;
+        }
+        
+        .info-value {
+            color: #333;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .section-title {
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 1rem;
+            color: #333;
+        }
+        
+        .company-logo {
+            width: 40px;
+            height: 40px;
+            margin-top: 20px;
+            opacity: 0.3;
+        }
+        
+        @media (max-width: 968px) {
+            .hero-section {
+                flex-direction: column;
+                padding: 40px 20px;
+            }
+            
+            .hero-content {
+                max-width: 100%;
+            }
+            
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .stats-profile-section {
+                flex-direction: column;
+            }
+            
+            .stat-circle {
+                width: 180px;
+                height: 180px;
+            }
+            
+            .stat-circle.large {
+                width: 220px;
+                height: 220px;
+            }
+            
+            .profile-card {
+                width: 100%;
+                max-width: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1>Better Connections. Better Decisions. Better Outcomes.</h1>
+            <p>Why PACA licensees choose Blue Book.</p>
+        </div>
+        
+        <div class="demo-form">
+            <h3>Request a Demo</h3>
+            <form id="demoForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="text" name="first_name" placeholder="First Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" name="last_name" placeholder="Last Name" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <input type="email" name="email" placeholder="Email" required>
+                </div>
+                
+                <div class="form-group">
+                    <input type="tel" name="phone" placeholder="Phone" required>
+                </div>
+                
+                <div class="form-group">
+                    <select name="industry" required>
+                        <option value="">What best describes you?</option>
+                        <option value="grower">Grower</option>
+                        <option value="distributor">Distributor</option>
+                        <option value="retailer">Retailer</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn-primary">Get a Demo</button>
+            </form>
+        </div>
+    </section>
+    
+    <!-- Main Content -->
+    <section class="main-content">
+        <h2>The industry's most comprehensive dataset, all in one place.</h2>
+        <h3>Essential data, exceptional insights - extraordinary results</h3>
+        <p>Informed by a century of experience, relationships and cutting-edge technology, whether you're looking for sales leads, managing customer risk or identifying new suppliers, Blue Book has the single most comprehensive source of truth that gets you from data to insight to action.</p>
+        <button class="btn-primary" style="width: auto;">Get a Demo</button>
+    </section>
+    
+    <!-- Stats and Profile Section -->
+    <section class="stats-profile-section">
+        <!-- Left Stats Column -->
+        <div class="stats-column">
+            <div class="stat-circle large">
+                <div class="stat-number">$ 50B</div>
+                <div class="stat-label">in produce sales. All reported.</div>
+            </div>
+        </div>
+        
+        <!-- Second Column -->
+        <div class="stats-column">
+            <div class="stat-circle">
+                <div class="stat-number">+100,000</div>
+                <div class="stat-label">industry surveys collected annually</div>
+            </div>
+        </div>
+        
+        <!-- Profile Card -->
+        <div class="profile-card">
+            <div class="profile-header">
+                <img src="https://i.pravatar.cc/150?img=12" alt="Jason Franklin" class="profile-image">
+                <div class="profile-info">
+                    <h4>Jason Franklin</h4>
+                    <p>Sales Operations</p>
+                </div>
+            </div>
+            
+            <div class="profile-details">
+                <div class="detail-row">
+                    <span class="detail-icon">🏢</span>
+                    <span>Wilders Farm</span>
+                    <span style="margin-left: auto;">jfranklin@wilders.com</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-icon">📍</span>
+                    <span>Marlins, CA</span>
+                    <span style="margin-left: auto;">(555) 555-2030</span>
+                </div>
+            </div>
+            
+            <div class="tabs">
+                <div class="tab active" onclick="switchTab(event, 'overview')">Overview</div>
+                <div class="tab" onclick="switchTab(event, 'activity')">Activity</div>
+                <div class="tab" onclick="switchTab(event, 'documents')">Documents</div>
+            </div>
+            
+            <div id="overview" class="tab-content active">
+                <div class="info-row">
+                    <span class="info-label">Key Role Employee Count</span>
+                    <span class="info-value">100+</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Industry</span>
+                    <span class="info-value">Grower</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Speciality</span>
+                    <span class="info-value">Oranges</span>
+                </div>
+                
+                <h4 class="section-title">Company Details</h4>
+                <div class="info-row">
+                    <span class="info-label">Employees</span>
+                    <span class="info-value">100+</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Blue Book Credit Score</span>
+                    <span class="info-value">87.5</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Blue Book Family</span>
+                    <span class="info-value">10000-2000-8</span>
+                </div>
+                
+                <svg class="company-logo" viewBox="0 0 40 40" fill="currentColor">
+                    <path d="M20 5L25 15H15L20 5Z M10 20H30V35H10V20Z"/>
+                </svg>
+            </div>
+            
+            <div id="activity" class="tab-content">
+                <p>Activity content goes here...</p>
+            </div>
+            
+            <div id="documents" class="tab-content">
+                <p>Documents content goes here...</p>
+            </div>
+        </div>
+        
+        <!-- Third Column -->
+        <div class="stats-column">
+            <div class="stat-circle">
+                <div class="stat-number">40,000</div>
+                <div class="stat-label">produce professionals tracked in the produce industry</div>
+            </div>
+        </div>
+        
+        <!-- Fourth Column -->
+        <div class="stats-column">
+            <div class="stat-circle">
+                <div class="stat-number">+5,000</div>
+                <div class="stat-label">personnel changes tracked annually</div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function switchTab(event, tabName) {
+            // Hide all tab contents
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove('active');
+            }
+            
+            // Remove active class from all tabs
+            const tabs = document.getElementsByClassName('tab');
+            for (let i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove('active');
+            }
+            
+            // Show current tab and mark as active
+            document.getElementById(tabName).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // Form submission handler
+        document.getElementById('demoForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Form submitted! In production, this would send data to your server.');
+        });
+    </script>
+</body>
+</html>
