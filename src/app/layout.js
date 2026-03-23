@@ -1,6 +1,6 @@
 import './globals.css';
-import Navbar from '@/app/component/navbar';
-import Footer from '@/app/component/footer';
+import Navbar from './component/navbar';
+import Footer from './component/footer';
 export const metadata = {
   title: 'Graphyte Consulting | Software, Finance & Construction',
   description: 'Integrated Excellence in Software, Finance, and Construction.',
